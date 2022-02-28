@@ -5,7 +5,14 @@
 #### 🎬 [The Functional Programmer's Toolkit](https://www.youtube.com/watch?v=Nrp_LZ-XGsY) - Scott Wlaschin (2019, `01:05:50`)
 Fantastic talk by Scott Wlaschin which covers much ground. He talks about first principles of FP, how OOP is _actually_ scary rather than FP, and dives deep into domain modeling, function composition and monads.
 
-Scott Wlaschin is a remarkable speaker who has given much more talks that are worth your while. His website [F# for Fun and Profit](https://fsharpforfunandprofit.com/) is also very nice. I recommend checking out his _Railway Oriented Programming_ articles as well if you'd like to learn function composition and monads with the tangible analogy of railways.
+Scott Wlaschin is a remarkable speaker who has given much more talks that are worth your while, including _Power of Composition_ and _Functional Design Patterns_.
+
+His website [F# for Fun and Profit](https://fsharpforfunandprofit.com/) is also very nice. I recommend checking out his Railway Oriented Programming articles as well if you'd like to learn function composition and monads with the tangible analogy of railways.
+
+#### 🎬 [Richard Feldman — The Next Paradigm Shift in Programming](https://www.youtube.com/watch?v=6YbK8o9rZfI) - Richard Feldman (2020, `01:08:06`)
+Incredible talk which covers a lot of history of programming paradigms. Feldman makes a very good case for how functional programming has solved many problems for programmers simply from the basics, where OO programmers have to rely on all sorts of constructs.
+
+Even if you don't like or are not interested in FP, this talk is an interesting treatise of programming history worth watching. Keep in mind that Feldman is an avid FP advocate and this historical depiction might be biased.
 
 ### Domain Modeling
 
@@ -19,3 +26,16 @@ Another very good introduction, which covers the use of inline/value classes, ho
 
 #### 📝 [Functional Error Handling](https://arrow-kt.io/docs/patterns/error_handling/) - Arrow Core documentation
 From an easy example data model, this tutorial explores exceptions, then nullable types, to ultimately build up to the `Either` monad for error handling.
+
+#### 🎬 [Exception handling in Kotlin with Arrow - Ramandeep Kaur @ Kotlin Dev Day Amsterdam 2021](https://www.youtube.com/watch?v=ipF540mBG9w) - Ramandeep Kaur (2021, `27:24`)
+In part yet another talk on using `Either` for error handling, but with focus on the Arrow library and some good explanations of `map` versus `flatMap`.
+
+What sets this talk apart though is Kaur's specific attention for how to design exception handling in your application. She discusses where she thinks `Either` 
+
+
+### Arrow
+
+#### 🎬 [Functional programming in Kotlin: Exploring Arrow - Ties van de Ven @ Kotlin Dev Day Amsterdam](https://www.youtube.com/watch?v=Wojgv2MeMGU) - Ties van de Ven (2021, `00:39:43`)
+Great introduction to the Arrow library, which is pretty much to go companion for programming functionally in Kotlin.
+
+Ties explains some basics about functional programming, and then dives into a very well explained example of error handling using `Either`. He does a great job of explaining the path one takes to get there, and addresses (and answers) critical questions you may have. He also covers lenses, which are a way of dealing with deeply nested data structures.
