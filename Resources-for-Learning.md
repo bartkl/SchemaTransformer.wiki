@@ -1,4 +1,4 @@
-## Functional Programming
+## λ Functional Programming
 
 ### General
 
@@ -70,7 +70,7 @@ _CMCDragonkai_ (2015)
 
 Concise explanation about the conceptual difference between `foldl` and `foldr`. Includes a clear example and picture, with a reference to a page with more detailed information. Great reference.
 
-## Testing
+## 🧪 Testing
 
 ### General
 
