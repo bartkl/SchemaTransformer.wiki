@@ -52,3 +52,19 @@ _Ties van de Ven_ (2021, `00:39:43`)
 Great introduction to the Arrow library, which is pretty much to go companion for programming functionally in Kotlin.
 
 Ties explains some basics about functional programming, and then dives into a very well explained example of error handling using `Either`. He does a great job of explaining the path one takes to get there, and addresses (and answers) critical questions you may have. He also covers lenses, which are a way of dealing with deeply nested data structures.
+
+## Testing
+
+### General
+
+#### 🎬 [🚀 DevTernity 2017: Ian Cooper - TDD, Where Did It All Go Wrong](https://www.youtube.com/watch?v=EZ05e7EMOLM)
+_Ian Cooper_ (2017, `01:03:54`)
+
+A great explanation of TDD and how it is misunderstood by many developers still to this day. Cooper emphasizes the importance of the distinction between getting green lights to prove your concept, and refactoring afterwards. He also discusses how many developers equivocate "unit" with "method", which really is missing the point. Finally, he makes you think about tests as contracts, and very emphatically states that tests should be decoupled from implementation details (such as private methods).
+
+Great talk where you learn to give TDD another chance!
+
+#### 🎬 [KotlinConf 2019: Testing: Testing by Christina Lee](https://www.youtube.com/watch?v=SIr7mcnVy98)
+_Christina Lee_, (2019, `00:43:42`)
+
+Lee makes the case that when you apply proper domain modeling using algebraic data types, your compiler and IDE will implicitly act as a set of continuous tests. She reviews the testing pyramid and identifies that this focus could improve your test coverage greatly with little cost  and much other benefits.
