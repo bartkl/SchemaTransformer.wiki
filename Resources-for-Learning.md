@@ -18,7 +18,7 @@ Incredible talk which covers a lot of history of programming paradigms. Feldman 
 
 Even if you don't like or are not interested in FP, this talk is an interesting treatise of programming history worth watching. Keep in mind that Feldman is an avid FP advocate and this historical depiction might be biased.
 
-### Domain Modeling
+### Domain Modeling and Typing
 
 #### 📝 [Functional Domain Modeling in Kotlin](https://www.47deg.com/blog/functional-domain-modeling/)
 _Simon Vergauwen_ (2021)
@@ -29,6 +29,16 @@ Great introduction to modeling the domain using types. Covers the basics of Alge
 _Tiberiu Tofan_ (2022)
 
 Another very good introduction, which covers the use of inline/value classes, how this improves the explicitness of your data model, and how it allows you to add validation logic to even primitive types.
+
+#### 📝 [Covariance, Contravariance, and Invariance — The Ultimate Python Guide](https://blog.daftcode.pl/covariance-contravariance-and-invariance-the-ultimate-python-guide-8fabc0c24278)
+_Paweł Święcki_ (2018)
+
+One might not expect one of the better tutorials out there about generic types to be about Python, but this one seriously clicked for me. If you're looking to understand covariance, invariance and contravariance in types, this is a great place to learn.
+
+#### 📝 [Scala Variance Explained](https://lansalo.com/2017/10/)
+_lansolo_ (2017)
+
+Another great blog about generic types. Lots of examples and closer to home for Kotlin developers due to Scala being more similar to it than Python.
 
 ### Error Handling
 
@@ -52,6 +62,13 @@ _Ties van de Ven_ (2021, `00:39:43`)
 Great introduction to the Arrow library, which is pretty much to go companion for programming functionally in Kotlin.
 
 Ties explains some basics about functional programming, and then dives into a very well explained example of error handling using `Either`. He does a great job of explaining the path one takes to get there, and addresses (and answers) critical questions you may have. He also covers lenses, which are a way of dealing with deeply nested data structures.
+
+### Miscellaneous
+
+#### 📝 [Foldl vs Foldr](https://gist.github.com/CMCDragonkai/9f5f75118dda10131764)
+_CMCDragonkai_ (2015)
+
+Concise explanation about the conceptual difference between `foldl` and `foldr`. Includes a clear example and picture, with a reference to a page with more detailed information. Great reference.
 
 ## Testing
 
