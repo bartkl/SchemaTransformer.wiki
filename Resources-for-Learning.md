@@ -2,24 +2,32 @@
 
 ### General
 
-#### 🎬 [The Functional Programmer's Toolkit](https://www.youtube.com/watch?v=Nrp_LZ-XGsY) - Scott Wlaschin (2019, `01:05:50`)
+#### 🎬 [The Functional Programmer's Toolkit](https://www.youtube.com/watch?v=Nrp_LZ-XGsY)
+_Scott Wlaschin_ (2019, `01:05:50`)
+
 Fantastic talk by Scott Wlaschin which covers much ground. He talks about first principles of FP, how OOP is _actually_ scary rather than FP, and dives deep into domain modeling, function composition and monads.
 
 Scott Wlaschin is a remarkable speaker who has given much more talks that are worth your while, including _Power of Composition_ and _Functional Design Patterns_.
 
 His website [F# for Fun and Profit](https://fsharpforfunandprofit.com/) is also very nice. I recommend checking out his Railway Oriented Programming articles as well if you'd like to learn function composition and monads with the tangible analogy of railways.
 
-#### 🎬 [Richard Feldman — The Next Paradigm Shift in Programming](https://www.youtube.com/watch?v=6YbK8o9rZfI) - Richard Feldman (2020, `01:08:06`)
+#### 🎬 [Richard Feldman — The Next Paradigm Shift in Programming](https://www.youtube.com/watch?v=6YbK8o9rZfI)
+_Richard Feldman_ (2020, `01:08:06`)
+
 Incredible talk which covers a lot of history of programming paradigms. Feldman makes a very good case for how functional programming has solved many problems for programmers simply from the basics, where OO programmers have to rely on all sorts of constructs.
 
 Even if you don't like or are not interested in FP, this talk is an interesting treatise of programming history worth watching. Keep in mind that Feldman is an avid FP advocate and this historical depiction might be biased.
 
 ### Domain Modeling
 
-#### 📝 [Functional Domain Modeling in Kotlin](https://www.47deg.com/blog/functional-domain-modeling/) - Simon Vergauwen
+#### 📝 [Functional Domain Modeling in Kotlin](https://www.47deg.com/blog/functional-domain-modeling/)
+_Simon Vergauwen_ (2021)
+
 Great introduction to modeling the domain using types. Covers the basics of Algebraic Data Types and how these are emulated in Kotlin using (among others) sealed classes for sum types and data classes for product types. Also lightly touches on `when` matching and the `Either` type.
 
-#### 📝 [Domain Model Validation In Kotlin: Part 1](https://medium.com/@tibtof/domain-model-validation-in-kotlin-part-1-21fa44c60ef3) - Tiberiu Tofan
+#### 📝 [Domain Model Validation In Kotlin: Part 1](https://medium.com/@tibtof/domain-model-validation-in-kotlin-part-1-21fa44c60ef3)
+_Tiberiu Tofan_ (2022)
+
 Another very good introduction, which covers the use of inline/value classes, how this improves the explicitness of your data model, and how it allows you to add validation logic to even primitive types.
 
 ### Error Handling
