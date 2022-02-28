@@ -8,6 +8,6 @@ Another very good introduction, which covers the use of inline/value classes, ho
 
 ## Error Handling
 
-#### Functional Error Handling](https://arrow-kt.io/docs/patterns/error_handling/) - Arrow Core documentation
+#### [Functional Error Handling](https://arrow-kt.io/docs/patterns/error_handling/) - Arrow Core documentation
 From an easy example data model, this tutorial explores exceptions, then nullable types, to ultimately build up to the `Either` monad for error handling.
 
