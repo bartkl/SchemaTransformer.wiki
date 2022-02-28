@@ -30,8 +30,7 @@ From an easy example data model, this tutorial explores exceptions, then nullabl
 #### 🎬 [Exception handling in Kotlin with Arrow - Ramandeep Kaur @ Kotlin Dev Day Amsterdam 2021](https://www.youtube.com/watch?v=ipF540mBG9w) - Ramandeep Kaur (2021, `27:24`)
 In part yet another talk on using `Either` for error handling, but with focus on the Arrow library and some good explanations of `map` versus `flatMap`.
 
-What sets this talk apart though is Kaur's specific attention for how to design exception handling in your application. She discusses where she thinks `Either` 
-
+What sets this talk apart though is Kaur's specific attention for how to design exception handling in your application. She discusses how she believes that in the core of your code, the `Either` type allows for better error/exceptional case encapsulation, and the actual handling of such cases to the user should be done at the outer layer of your application.
 
 ### Arrow
 
