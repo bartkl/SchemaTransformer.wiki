@@ -32,17 +32,23 @@ Another very good introduction, which covers the use of inline/value classes, ho
 
 ### Error Handling
 
-#### 📝 [Functional Error Handling](https://arrow-kt.io/docs/patterns/error_handling/) - Arrow Core documentation
+#### 📝 [Functional Error Handling](https://arrow-kt.io/docs/patterns/error_handling/)
+_Arrow Core documentation_
+
 From an easy example data model, this tutorial explores exceptions, then nullable types, to ultimately build up to the `Either` monad for error handling.
 
-#### 🎬 [Exception handling in Kotlin with Arrow - Ramandeep Kaur @ Kotlin Dev Day Amsterdam 2021](https://www.youtube.com/watch?v=ipF540mBG9w) - Ramandeep Kaur (2021, `27:24`)
+#### 🎬 [Exception handling in Kotlin with Arrow - Ramandeep Kaur @ Kotlin Dev Day Amsterdam 2021](https://www.youtube.com/watch?v=ipF540mBG9w)
+_Ramandeep Kaur_ (2021, `27:24`)
+
 In part yet another talk on using `Either` for error handling, but with focus on the Arrow library and some good explanations of `map` versus `flatMap`.
 
 What sets this talk apart though is Kaur's specific attention for how to design exception handling in your application. She discusses how she believes that in the core of your code, the `Either` type allows for better error/exceptional case encapsulation, and the actual handling of such cases to the user should be done at the outer layer of your application.
 
 ### Arrow
 
-#### 🎬 [Functional programming in Kotlin: Exploring Arrow - Ties van de Ven @ Kotlin Dev Day Amsterdam](https://www.youtube.com/watch?v=Wojgv2MeMGU) - Ties van de Ven (2021, `00:39:43`)
+#### 🎬 [Functional programming in Kotlin: Exploring Arrow - Ties van de Ven @ Kotlin Dev Day Amsterdam](https://www.youtube.com/watch?v=Wojgv2MeMGU)
+_Ties van de Ven_ (2021, `00:39:43`)
+
 Great introduction to the Arrow library, which is pretty much to go companion for programming functionally in Kotlin.
 
 Ties explains some basics about functional programming, and then dives into a very well explained example of error handling using `Either`. He does a great job of explaining the path one takes to get there, and addresses (and answers) critical questions you may have. He also covers lenses, which are a way of dealing with deeply nested data structures.
