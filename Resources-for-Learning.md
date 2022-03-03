@@ -1,3 +1,10 @@
+## Kotlin
+
+#### 📝 [Kotlin for Python developers](https://khan.github.io/kotlin-for-python-developers/)
+_Aasmund Eldhuset_ (2018)
+
+Great all-round tutorial for learning Kotlin. Especially for those coming from Python, where analogies are drawn with familiar concepts from that language, but certainly also useful for developers who don't "speak" Python.
+
 ## λ Functional Programming
 
 ### General
