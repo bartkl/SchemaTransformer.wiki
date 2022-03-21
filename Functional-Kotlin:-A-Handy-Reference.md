@@ -15,7 +15,7 @@ enum class Vehicle {
 
 You can then refer to these enumerated values as `Vehicle.CAR` and `Vehicle.BIKE`.
 
-### General
+### Sealed classes
 Often enumerated values won't suffice. In these cases we can use the sealed class to emulate the sum type:
 
 ```kotlin
@@ -46,6 +46,7 @@ This is equivalent, except for the fact that now the `Car` and `Bike` types are 
 val suzuki = Car(isElectrical = true)
 ```
 
+#### Can't Reuse Types
 It may be useful to note something that may be expected to work, but does not, namely the following:
 
 ```kotlin
@@ -57,6 +58,19 @@ sealed class Person {
 }
 ```
 
+Even trying to work around this using `typealias` (which would be ugly and limiting anyways) won't do:
+
+```kotlin
+data class Email(val address: String)
+
+sealed class Person {
+    typealias Email = Email  // Error: `typealias` cannot be used in local and nested scope.
+}
+```
+
 So there's no way to use an existing type definition in a sealed class. That's a shame, since it thwarts reusage of types that occur in multiple ADTs. For instance, suppose that in the example above there was also an ADT called `ContactOptions`, then `Email` could have been reused there. Sadly, this cannot be done.
+
+#### Value Classes vs Data Classes
+Finally, there's cases where instead of data classes it makes sense to choose (inline) value classes. They allow wrapping primitive and 3rd party types in a performant way. Note that they are limited to one argument, so they cannot replace data classes fully. Which one to choose depends on the situation.
 
 ## Product Types
