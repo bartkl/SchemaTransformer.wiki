@@ -1,3 +1,4 @@
+# Input
 An input directory contains:
 - exactly one profile
 - at least one constraints file
