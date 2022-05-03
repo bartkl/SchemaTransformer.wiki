@@ -6,11 +6,9 @@ An input directory contains:
 Furthermore:
 - additional files that are not resources of the profile are ignored
   - be warned though: they will initially be read, so errors in them might affect runtime
-- each resource file belonging to the profile is specified in the `hasArtifact` field of the `ResourceDescriptor` instance
-  - the dxprof standard dictates this should be a "downloadable URL", but we 'abuse' this field to make local file references
-    - either an (absolute)
-
- are using a relative URL (conforming [WhatWG](https://url.spec.whatwg.org/#relative-url-with-fragment-string)) to point to a file in the directory
+- the resource artifacts are relative URLs pointing to the filename local to the directory
+  - these must be specified as strings
+  - here we possibly deviate from the standard: the intent is for them to be "downloadable", of which it is questionable whether it applies to reading files from the filesystem
 
 Questions / issues:
 - why not let the profile file be leading, instead of the directory?
