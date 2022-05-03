@@ -10,7 +10,6 @@ Furthermore:
 - the resource artifacts are relative URLs pointing to the filename local to the directory
   - these must be specified as strings
   - here we possibly deviate from the standard: the intent is for them to be "downloadable", of which it is questionable whether it applies to reading files from the filesystem
-
-Questions / issues:
-- why not let the profile file be leading, instead of the directory?
-  - this will skip reading unnecessary files (see above)
+- instead of providing an input directory, ideally the input would be the file containing the profile individual, but this is not desired:
+  - users don't call the script themselves, so there would have to be some means of identifying the profile-containing file in the directory
+    - one option is to have the filename reflect this information, but that's far from ideal with users
