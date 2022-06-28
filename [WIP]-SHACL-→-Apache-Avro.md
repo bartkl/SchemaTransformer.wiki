@@ -70,7 +70,7 @@ Populating entities recursively in a tree where there's circular references betw
 </tr>
 <tr>
 <td>1…1</td>
-<td></td>
+<td>type</td>
 <td>
 
 ```json
@@ -81,7 +81,7 @@ Populating entities recursively in a tree where there's circular references betw
 </tr>
 <tr>
 <td>0…1</td>
-<td><code>union</code></td>
+<td><code>union</code> of <code>null</code> and type</td>
 <td>
 
 ```json
@@ -91,8 +91,23 @@ Populating entities recursively in a tree where there's circular references betw
 </td>
 </tr>
 <tr>
-<td>0…*</td>
-<td><code>union</code></td>
+<td>1…*</td>
+<td><code>array</code> of type</td>
+<td>
+
+```json
+{
+    "type": "array",
+    "items" : "int"
+}
+```
+
+
+</td>
+</tr>
+<tr>
+<td>1…*</td>
+<td><code>union</code> of <code>null</code> and <code>array</code> of type</td>
 <td>
 
 ```json
@@ -103,21 +118,6 @@ Populating entities recursively in a tree where there's circular references betw
             "items" : "Person"
         }
     ]
-}
-
-```
-
-</td>
-</tr>
-<tr>
-<td>1…*</td>
-<td><code>union</code></td>
-<td>
-
-```json
-{
-    "type": "array",
-    "items" : "int"
 }
 ```
 
