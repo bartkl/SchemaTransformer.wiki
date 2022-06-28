@@ -61,13 +61,74 @@ Populating entities recursively in a tree where there's circular references betw
 | enum | [sh:in](http://www.w3.org/ns/shacl#in) | |
 |add fields|[sh:and](http://www.w3.org/ns/shacl#and)|Apply all sh:properties <br> in the target (range) of the target shape|
 
-## Cardinality
-| SHACL | Avro | Notes |
-|:---|:---|:---|
-| 0…1  | `sh:NodeShape` | |
-| 1…1 | `sh:targetClass` | | 
-| 0…* | `sh:property` | |
-| 1…* | [`sh:node`](http://www.w3.org/ns/shacl#node) | if type is complex |
+### Cardinality
+<table>
+<tr>
+<td>SHACL</td>
+<td>Avro</td>
+<td>Example</td>
+</tr>
+<tr>
+<td>1…1</td>
+<td></td>
+<td>
+
+```json
+{ "type": "boolean" }
+```
+
+</td>
+</tr>
+<tr>
+<td>0…1</td>
+<td><code>union</code></td>
+<td>
+
+```json
+{ "type": [ "null", "string" ] }
+```
+
+</td>
+</tr>
+<tr>
+<td>0…*</td>
+<td><code>union</code></td>
+<td>
+
+```json
+{
+    "type": [
+        "null", {
+            "type" : "array",
+            "items" : "Person"
+        }
+    ]
+}
+
+```
+
+</td>
+</tr>
+<tr>
+<td>1…*</td>
+<td><code>union</code></td>
+<td>
+
+```json
+{
+    "type": "array",
+    "items" : "int"
+}
+```
+
+</td>
+</tr>
+
+
+
+
+
+</table>
 
 
 ## Logical Types
