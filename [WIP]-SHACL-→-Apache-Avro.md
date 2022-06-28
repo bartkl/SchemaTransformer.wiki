@@ -50,9 +50,9 @@ Populating entities recursively in a tree where there's circular references betw
 
 | Avro | SHACL | Notes |
 |:---|:---|:---|
-| Record | [`sh:NodeShape`](http://www.w3.org/ns/shacl#NodeShape) | |
-| &ensp;&ensp;name | [`sh:targetClass`](http://www.w3.org/ns/shacl#targetClass) | | 
-| &ensp;&ensp;field | [`sh:property`](http://www.w3.org/ns/shacl#property) | |
+| Record | `sh:NodeShape` | |
+| &ensp;&ensp;name | `sh:targetClass` | | 
+| &ensp;&ensp;field | `sh:property` | |
 | &ensp;&ensp;&ensp;&ensp;type | [`sh:node`](http://www.w3.org/ns/shacl#node) | if type is complex |
 |  | [`sh:datatype`](http://www.w3.org/ns/shacl#datatype) | if type is primitive |
 |type= union ( null, * | [sh:minCount](http://www.w3.org/ns/shacl#minCount) | if <1 otherwise not supported|
@@ -60,6 +60,15 @@ Populating entities recursively in a tree where there's circular references betw
 | name of field| [sh:path](http://www.w3.org/ns/shacl#path) | |
 | enum | [sh:in](http://www.w3.org/ns/shacl#in) | |
 |add fields|[sh:and](http://www.w3.org/ns/shacl#and)|Apply all sh:properties <br> in the target (range) of the target shape|
+
+## Cardinality
+| SHACL | Avro | Notes |
+|:---|:---|:---|
+| 0…1  | `sh:NodeShape` | |
+| 1…1 | `sh:targetClass` | | 
+| 0…* | `sh:property` | |
+| 1…* | [`sh:node`](http://www.w3.org/ns/shacl#node) | if type is complex |
+
 
 ## Logical Types
 
