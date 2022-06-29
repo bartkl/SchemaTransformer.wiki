@@ -27,8 +27,8 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 | SHACL | Avro |
 |:---|:---|
-| `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` |
-| &ensp;&ensp;`sh:property` | `record` |
+| `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | [`enum`](#enumerations) |
+| &ensp;&ensp;`sh:property` | [`record`](#records) |
 
 Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
@@ -85,9 +85,9 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:node</code></td>
 <td><a href="#node-shapes">node shape</a></td>
-<td rowspan="2"><code>union</code> of <code>null</code></td>
-<td rowspan="2"><code>array</code></td>
-<td rowspan="2"><code>union</code> of <code>array</code></td>
+<td rowspan="2"><code>union(null, …)</code></td>
+<td rowspan="2"><code>array(…)</code></td>
+<td rowspan="2"><code>union(array(…))</code></td>
 </tr>
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:datatype</code></td>
