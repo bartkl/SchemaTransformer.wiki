@@ -31,8 +31,7 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 | `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` | |
 | &ensp;&ensp;`sh:property` | `record` | |
 
-Note:
-* There's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
+Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
 #### Enumerations
 Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
