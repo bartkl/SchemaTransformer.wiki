@@ -28,11 +28,14 @@ Since Avro schemas are trees, they have a root. It is therefore necessary to ind
 | `xsd:float` | `float` | |
 | `xsd:long` | `long` | |
 | `xsd:double` | `double` | |
-| `xsd:decimal` | `bytes` | |
+| `xsd:decimal` | `bytes` | annotated with logical type `decimal` |
 | `xsd:string` | `string` | |
+| `xsd:duration` | `fixed` | annotated with logical type `duration` |
+| `xsd:dateTime`<br />`xsd:date`<br />`xsd:time` | `string` | conforming to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) |
 
 ##### Notes
 - `xsd:int` is a 32 bit signed integer, which we assume to be enough and more desirable than `xsd:integer` which has a more mathematical definition.
+- It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
 
 ### Node shapes
 
@@ -129,16 +132,6 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <td></td>
 </tr>
 </table>
-
-#### Complex types
-
-| Avro | XSD | Notes |
-|:---|:---|:---|
-| fixed |  | |
-| string ([conforming to iso 8601](https://en.wikipedia.org/wiki/ISO_8601))| [xsd:dateTime]() | it is possible to map these <br> to avro int/long with logical type  <br>"timestamp-millis" or  "timestamp-micros". we have found <br> this leads to much confusion among developers,<br> so we recommend mapping to iso format (string) |
-|| [xsd:time]() | |
-|| [xsd:date]() | |
-|| [xsd:anyURI]() | |
 
 ### Cardinality
 <table>
