@@ -109,7 +109,7 @@ Any node shapes, property shapes and in fact all statements that do not belong t
 Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
 
 ### Structural loops
-[Named types](https://avro.apache.org/docs/current/spec.html#names) in Avro allow referring to an earlier defined type by its name. So, if a record `D` occurs more than once in the schema, only the first time will it be defined, and all subsequent times it is referred to by it's name (`D`).
+[Named types](https://avro.apache.org/docs/current/spec.html#names) in Avro allow referring to an earlier defined type by its name. So, if a record `D` occurs more than once in the schema, only the first time will it be defined, and all subsequent times it is referred to by its name (`D`).
 
 Note, however, that Avro does not support forward referencing: there is no way to use the name `D` in advance, the record must already be defined. A particular consequence of this is that during the definition of the `D` record schema - i.e. prior to having finished that definition - no reference to it can be made.
 
