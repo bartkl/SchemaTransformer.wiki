@@ -72,8 +72,12 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <td colspan="4"><code>name</code></td>
 </tr>
 <tr>
-<td><code>sh:minCount, sh:maxCount</code></td>
-<td><code>1, 1</code><br /><code>t</code></td>
+<td></td>
+<td><code>t</code></td>
+<td colspan=3><code>sh:minCount, sh:maxCount</code></td>
+<tr>
+<td></td>
+<td><code>1, 1</code></td>
 <td><code>0, 1</code></td>
 <td><code>1, > 1</code></td>
 <td><code>0, > 1</code></td>
