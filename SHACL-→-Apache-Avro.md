@@ -87,7 +87,7 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <td><a href="#node-shapes">node shape</a></td>
 <td rowspan="2"><code>union(null, …)</code></td>
 <td rowspan="2"><code>array(…)</code></td>
-<td rowspan="2"><code>union(array(…))</code></td>
+<td rowspan="2"><code>union(null, array(…))</code></td>
 </tr>
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:datatype</code></td>
