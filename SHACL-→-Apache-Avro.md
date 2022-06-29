@@ -26,47 +26,21 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 #### Node shapes
 
-| SHACL | Avro | Notes |
-|:---|:---|:---|
-| `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` | |
-| &ensp;&ensp;`sh:property` | `record` | |
+| SHACL | Avro |
+|:---|:---|
+| `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` |
+| &ensp;&ensp;`sh:property` | `record` |
 
 Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
 ##### Enumerations
 Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
 
-<table>
-<tr>
-<td><b>SHACL</b></td>
-<td><b>Avro</b></td>
-<td><b>Example</b></td>
-</tr>
-<tr>
-<td><code>sh:NodeShape</code></td>
-<td><code>enum</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;<code>sh:targetClass</code></td>
-<td>&ensp;&ensp;<code>name</code></td>
-</td><td>
-</tr>
-<tr>
-<td>&ensp;&ensp;<code>sh:in</code></td>
-<td>&ensp;&ensp;<code>symbols</code></td>
-<td></td>
-</tr>
-</table>
-
-###### Example
-```json
-{
-  "type": "enum",
-  "name": "Suit",
-  "symbols": ["SPADES", "DIAMONDS", "CLUBS", "HEARTS"]
-}
-```
+| SHACL | Avro |
+|:---|:---|
+| `sh:NodeShape` | `enum` |
+| &ensp;&ensp;`sh:targetClass` | &ensp;&ensp;`name` |
+| &ensp;&ensp;`sh:in` | &ensp;&ensp;`symbols` |
 
 ##### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
