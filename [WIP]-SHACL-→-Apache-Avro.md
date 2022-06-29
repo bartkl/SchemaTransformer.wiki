@@ -33,7 +33,7 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
-#### Enumerations
+##### Enumerations
 Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
 
 <table>
@@ -59,7 +59,7 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 </tr>
 </table>
 
-##### Example
+###### Example
 ```json
 {
   "type": "enum",
@@ -68,7 +68,7 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 }
 ```
 
-#### Records
+##### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
 <table>
