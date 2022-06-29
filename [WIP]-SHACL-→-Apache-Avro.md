@@ -23,20 +23,48 @@ Since Avro schemas are trees, they have a root. It is therefore necessary to ind
 
 Populating entities recursively in a tree where there's circular references between node shapes would result in an infinite recursion depth, causing the program to never complete. For this reason, any second or later time an entity is encountered, a reference to it is 
 
-## Primitive Types
+## Primitive types
 
-| Avro | XSD | Notes |
+| XSD | Avro | Notes |
 |:---|:---|:---|
-| `null` | n/a | | not supported |
-| `boolean` | `xsd:boolean` | |
-| `int` | `xsd:int` | |
-| `float` | `xsd:float` | |
-| `long` | `xsd:long` | |
-| `double` | `xsd:double` | |
-| `bytes` | `xsd:decimal` | |
-| `string` | `xsd:string` | |
+| `xsd:boolean` | `boolean` | |
+| `xsd:int` | `int` | |
+| `xsd:float` | `float` | |
+| `xsd:long` | `long` | |
+| `xsd:double` | `double` | |
+| `xsd:decimal` | `bytes` | |
+| `xsd:string` | `string` | |
 
-## Complex Types
+*Assumptions*
+- `xsd:int` is a 32 bit signed integer, which we assume to be enough and more desirable than `xsd:integer` which has a more mathematical definition.
+
+## Node shapes
+
+
+| SHACL | Avro | Notes |
+|:---|:---|:---|
+| `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` | |
+| &ensp;&ensp;`sh:property` | `record` | |
+
+*Assumptions*
+* There's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
+
+### Inheritance
+
+
+
+
+
+
+### Enumerations
+If there is a statement about the node shape with predicate `sh:in`, we map the node shape onto Avro's enum type.
+
+### Records
+If a statement about the node shape has predicate `sh:in`, we map the node shape onto Avro' enum type.
+
+
+#### Property shapes
+
 
 | Avro | XSD | Notes |
 |:---|:---|:---|
