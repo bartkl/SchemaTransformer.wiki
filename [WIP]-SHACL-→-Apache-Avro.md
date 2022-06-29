@@ -31,7 +31,7 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 | `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` | |
 | &ensp;&ensp;`sh:property` | `record` | |
 
-##### Notes
+Note:
 * There's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
 #### Enumerations
@@ -68,8 +68,6 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
   "symbols": ["SPADES", "DIAMONDS", "CLUBS", "HEARTS"]
 }
 ```
-
-
 
 #### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
@@ -197,6 +195,6 @@ Furthermore:
 * At most one `sh:and` statement is expected.
 * `rdfs:subClassOf` is not supported.
 
-
-<a name="fn1">1</a>: It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
+## Footnotes
+1. <a name="fn1"></a> It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
 
