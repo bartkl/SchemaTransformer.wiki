@@ -115,7 +115,9 @@ Note, however, that Avro does not support forward referencing: there is no way t
 
 Now imagine the following example case where there's a structural loop in the shapes graph.
 
-Node shape `A` has a property that refers to node shape `B`, which in turn has a property that refers to node shape `A` again. When we generate a record schema for `A`, at some point we'll generate the record `B` with a field that refers to the `A` record again. This is precisely the situation where forward referencing is necessary to continue, but it is not supported. Therefore, in such a situation such properties are ignored in the transformation.
+Node shape `A` has a property that refers to node shape `B`, which in turn has a property that refers to node shape `A` again. When we generate a record schema for `A`, at some point we'll generate the record `B` with a field that refers to the `A` record again. However, since we haven't finished defining `A` yet, we can't reference it. In practice this leads to the application redefining the `A` record, causing the program to hang and probably run into a stack overflow at some point.
+
+To elimiate this issue such properties are simply ignored in the transformation.
 
 ### Limited cardinality support
 Avro schemas only support cardinalities of `0`, `1` and `*` (more than `1`). The mapping table shows how to deal with SHACL's finer grained cardinalities.
