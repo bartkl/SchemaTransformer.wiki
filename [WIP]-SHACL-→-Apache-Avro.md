@@ -110,15 +110,16 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </table>
 
 #### Cardinality
+Let `p` be a property shape with cardinality `#(p)`, which has either `sh:node` or `sh:datatype` equal to `t`.
 <table>
 <tr>
-<td><b>SHACL</b></td>
+<td><b>Range</b></td>
 <td><b>Avro</b></td>
 <td><b>Example</b></td>
 </tr>
 <tr>
-<td>1…1</td>
-<td>type</td>
+<td><code>#(p) = 1</code></td>
+<td><code>t</code></td>
 <td>
 
 ```json
@@ -128,8 +129,8 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </td>
 </tr>
 <tr>
-<td>0…1</td>
-<td><code>union</code> of <code>null</code> and type</td>
+<td><code>#(p) = 0 ∨ #(p) = 1</code></td>
+<td><code>union(null, t)</code></td>
 <td>
 
 ```json
@@ -139,8 +140,8 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </td>
 </tr>
 <tr>
-<td>1…*</td>
-<td><code>array</code> of type</td>
+<td><code>#(p) > 1</code></td>
+<td><code>array(t)</code></td>
 <td>
 
 ```json
@@ -154,8 +155,8 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </td>
 </tr>
 <tr>
-<td>1…*</td>
-<td><code>union</code> of <code>null</code> and <code>array</code> of type</td>
+<td><code>#(p) = 0 ∨ #(p) > 1</code></td>
+<td><code>union(null, array(t))</code></td>
 <td>
 
 ```json
