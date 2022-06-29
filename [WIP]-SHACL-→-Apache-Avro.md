@@ -58,9 +58,9 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 
 <table>
 <tr>
-<td>SHACL</td>
-<td>Avro</td>
-<td>Example</td>
+<td>**SHACL**</td>
+<td>**Avro**</td>
+<td>**Example**</td>
 </tr>
 <tr>
 <td><code>sh:NodeShape</code></td>
@@ -74,7 +74,7 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 </tr>
 <tr>
 <td>&ensp;&ensp;<code>sh:in</code></td>
-<td>&ensp;&ensp;type</td>
+<td>&ensp;&ensp;<code>symbols</code></td>
 <td>
 
 ```json
@@ -88,15 +88,6 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 </td>
 </tr>
 </table>
-
-
-
-{
-  "type": "enum",
-  "name": "Suit",
-  "symbols" : ["SPADES", "HEARTS", "DIAMONDS", "CLUBS"]
-}
-
 
 #### Records
 If a statement about the node shape has predicate `sh:in`, we map the node shape onto Avro' enum type.
