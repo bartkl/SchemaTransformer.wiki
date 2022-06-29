@@ -174,8 +174,8 @@ Let `p` be a property shape with cardinality `#(p)`, which has either `sh:node` 
 </tr>
 </table>
 
-### Graph to tree implications
-Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. This has several implications.
+### Limitations and notes
+Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. Also, both have their own peculiarities. These lead to certain implications.
 
 #### Root node shape
 Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root.
@@ -189,6 +189,9 @@ Designating a node shape to be the root node shape is currently done by stating 
 
 #### Structural loops and forward references
 If there is a structural loop between node shapes, when generating Avro records from them this causes the application to hang due to infinite recursion depth. [TODO: Beter uitleggen wanneer het gebeurt. Soms is er gewoon een name beschikbaar. Ik denk dat het alleen geldt als die name being defined is. Dus als je gedurende het definen van B een verwijzing naar B wil maken, gaat het mis. " Note that forward references to named types are not permitted"
+
+### Limited cardinality support
+Avro schemas only support cardinalities of `0`, `1` and `*` (more than `1`). The mapping table shows how to deal with SHACL's finer grained cardinalities.
 
 ### Inheritance
 Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
