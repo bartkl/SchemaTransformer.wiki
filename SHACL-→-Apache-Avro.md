@@ -80,14 +80,14 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 <tr>
 <td><code>sh:node</code></td>
-<td><a href="#node-shapes">Node shape</a></td>
+<td><a href="#node-shapes">node shape</a></td>
 <td rowspan="2"><code>union</code> of <code>null</code> and <code>t</code></td>
 <td rowspan="2"><code>array</code> of <code>t</code></td>
 <td rowspan="2"><code>union</code> of <code>array</code> of <code>t</code></td>
 </tr>
 <tr>
 <td><code>sh:dataclass</code></td>
-<td><a href="#primitive-types">Primitive</a></td>
+<td><a href="#primitive-types">primitive</a></td>
 </tr>
 </table>
 
