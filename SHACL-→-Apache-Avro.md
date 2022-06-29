@@ -1,16 +1,15 @@
 In this document an informal description will be provided of how an Apache Avro schema is generated from a SHACL shapes graph.
 
+Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum schemas. There will need to be a designated root node shape to start the transformation on, which corresponds to the root of the Avro schema.
+
 ## Used standards
 - [XSD 1.1](https://www.w3.org/XML/Schema#dev)
 - [Avro 1.11.0](https://avro.apache.org/docs/current/spec.html)
 - [SHACL](https://www.w3.org/TR/shacl/)
 
-## Transformation specification
-Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum schemas. There will need to be a designated root node shape to start the transformation on, which corresponds to the root of the Avro schema.
+## Mappings
 
-### Type mapping
-
-#### Primitive types
+### Primitive types
 
 | XSD | Avro | Notes |
 |:---|:---|:---|
@@ -24,7 +23,7 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 | `xsd:duration` | `fixed` | annotated with logical type `duration` |
 | `xsd:dateTime`<br />`xsd:date`<br />`xsd:time`<sup>[[1]](#fn1)</sup> | `string` | conforming to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) |
 
-#### Node shapes
+### Node shapes
 
 | SHACL | Avro |
 |:---|:---|
@@ -33,7 +32,14 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
-##### Enumerations
+#### Inheritance
+Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
+
+Furthermore:
+* At most one `sh:and` statement is expected.
+* `rdfs:subClassOf` is not supported.
+
+#### Enumerations
 Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
 
 | SHACL | Avro |
@@ -42,7 +48,7 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 | &ensp;&ensp;`sh:targetClass` | &ensp;&ensp;`name` |
 | &ensp;&ensp;`sh:in` | &ensp;&ensp;`symbols` |
 
-##### Records
+#### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
 <table>
@@ -85,31 +91,24 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 </table>
 
-### Limitations and notes
+## Limitations and notes
 Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. Also, both have their own peculiarities. These lead to certain implications.
 
-#### Root node shape
+### Root node shape
 Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root.
 
 There must be exactly one designated root node shape.
 
-#### Ignored statements
+### Ignored statements
 Any node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape, will be ignored.
 
 Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
 
-#### Structural loops and forward references
+### Structural loops and forward references
 If there is a structural loop between node shapes, when generating Avro records from them this causes the application to hang due to infinite recursion depth. [TODO: Beter uitleggen wanneer het gebeurt. Soms is er gewoon een name beschikbaar. Ik denk dat het alleen geldt als die name being defined is. Dus als je gedurende het definen van B een verwijzing naar B wil maken, gaat het mis. " Note that forward references to named types are not permitted"
 
 ### Limited cardinality support
 Avro schemas only support cardinalities of `0`, `1` and `*` (more than `1`). The mapping table shows how to deal with SHACL's finer grained cardinalities.
-
-### Inheritance
-Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
-
-Furthermore:
-* At most one `sh:and` statement is expected.
-* `rdfs:subClassOf` is not supported.
 
 ## Footnotes
 1. <a name="fn1"></a> It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
