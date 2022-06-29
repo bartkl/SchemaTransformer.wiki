@@ -62,14 +62,14 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 <tr>
 <td>&ensp;&ensp;<code>sh:targetClass</code></td>
-<td colspan="4"><code>name</code></td>
+<td colspan="4">&ensp;&ensp;<code>name</code></td>
 </tr>
 <tr>
 <td>&ensp;&ensp;<code>sh:property</code></td>
-<td colspan="4"><code>field</code></td>
+<td colspan="4">&ensp;&ensp;<code>field</code></td>
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:path</code></td>
-<td colspan="4"><code>name</code></td>
+<td colspan="4">&ensp;&ensp;&ensp;&ensp;<code>name</code></td>
 </tr>
 <tr>
 <td></td>
