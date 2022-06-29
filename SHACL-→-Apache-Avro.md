@@ -81,7 +81,7 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 <tr>
 <td><code>sh:dataclass</code></td>
-<td>[Primitive](#Primitive_types)</td>
+<td><a href="#primitive-types">Primitive</a></td>
 </tr>
 </table>
 
