@@ -72,11 +72,11 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <td colspan="4"><code>name</code></td>
 </tr>
 <tr>
-<td></td>
-<td><code>t (1…1)</code></td>
-<td><code>0…1</code></td>
-<td><code>1…*</code></td>
-<td><code>0…*</code></td>
+<td>cardinality</td>
+<td><code>t (1)</code></td>
+<td><code>0 ∨ 1</code></td>
+<td><code>> 1</code></td>
+<td><code>0 or > 1</code></td>
 </tr>
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:node</code></td>
