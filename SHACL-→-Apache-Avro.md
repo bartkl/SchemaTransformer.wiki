@@ -108,8 +108,14 @@ Any node shapes, property shapes and in fact all statements that do not belong t
 
 Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
 
-### Structural loops and forward references
-If there is a structural loop between node shapes, when generating Avro records from them this causes the application to hang due to infinite recursion depth. [TODO: Beter uitleggen wanneer het gebeurt. Soms is er gewoon een name beschikbaar. Ik denk dat het alleen geldt als die name being defined is. Dus als je gedurende het definen van B een verwijzing naar B wil maken, gaat het mis. " Note that forward references to named types are not permitted"
+### Structural loops
+[Named types](https://avro.apache.org/docs/current/spec.html#names) in Avro allow refering to an earlier defined type by its name. So, if a record `D` occurs more than once in the schema, only the first time will it be defined, and all subsequent times it is refered to by it's name (`D`).
+
+Note, however, that Avro does not support forward referencing: there is no way to use the name `D` in advance, the record must already be defined. A particular consequence of this is that during the definition of the `D` record schema - i.e. prior to having finished that definition - no reference to it can be made.
+
+Now imagine the following example case where there's a structural loop in the shapes graph.
+
+Node shape `A` has a property that refers to node shape `B`, which in turn has a property that refers to node shape `A` again. When we generate a record schema for `A`, at some point we'll generate the record `B` with a field that refers to the `A` record again. This is precisely the situation where forward referencing is necessary to continue, but it is not supported. Therefore, in such a situation such properties are ignored in the transformation.
 
 ### Limited cardinality support
 Avro schemas only support cardinalities of `0`, `1` and `*` (more than `1`). The mapping table shows how to deal with SHACL's finer grained cardinalities.
