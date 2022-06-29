@@ -73,10 +73,10 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 <tr>
 <td></td>
-<td><code>1....1</code></td>
-<td><code>0...1</code></td>
-<td><code>1...*</code></td>
-<td><code>0...*</code></td>
+<td><code>1…1</code></td>
+<td><code>0…1</code></td>
+<td><code>1…*</code></td>
+<td><code>0…*</code></td>
 </tr>
 <tr>
 <td><code>sh:node</code></td>
