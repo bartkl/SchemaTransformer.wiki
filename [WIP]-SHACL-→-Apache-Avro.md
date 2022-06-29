@@ -58,9 +58,9 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 
 <table>
 <tr>
-<td>**SHACL**</td>
-<td>**Avro**</td>
-<td>**Example**</td>
+<td><b>SHACL</b></td>
+<td><b>Avro</b></td>
+<td><b>Example</b></td>
 </tr>
 <tr>
 <td><code>sh:NodeShape</code></td>
@@ -90,11 +90,47 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 </table>
 
 #### Records
-If a statement about the node shape has predicate `sh:in`, we map the node shape onto Avro' enum type.
+If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
+<table>
+<tr>
+<td><b>SHACL</b></td>
+<td><b>Avro</b></td>
+<td><b>Notes</b></td>
+</tr>
+<tr>
+<td><code>sh:NodeShape</code></td>
+<td><code>record</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:targetClass</code></td>
+<td>&ensp;&ensp;<code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:property</code></td>
+<td>&ensp;&ensp;<code>field</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;&ensp;&ensp;<code>sh:path</code></td>
+<td>&ensp;&ensp;&ensp;&ensp;<code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;&ensp;&ensp;<code>sh:node</code></td>
+<td>&ensp;&ensp;&ensp;&ensp;<code>record</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;&ensp;&ensp;<code>sh:datatype</code></td>
+<td>&ensp;&ensp;&ensp;&ensp;primitive</td>
+<td></td>
+</tr>
+</table>
 
-#### Property shapes
-
+#### Complex types
 
 | Avro | XSD | Notes |
 |:---|:---|:---|
@@ -104,27 +140,12 @@ If a statement about the node shape has predicate `sh:in`, we map the node shape
 || [xsd:date]() | |
 || [xsd:anyURI]() | |
 
-## Complex Types
-
-| Avro | SHACL | Notes |
-|:---|:---|:---|
-| Record | `sh:NodeShape` | |
-| &ensp;&ensp;name | `sh:targetClass` | | 
-| &ensp;&ensp;field | `sh:property` | |
-| &ensp;&ensp;&ensp;&ensp;type | [`sh:node`](http://www.w3.org/ns/shacl#node) | if type is complex |
-|  | [`sh:datatype`](http://www.w3.org/ns/shacl#datatype) | if type is primitive |
-|type= union ( null, * | [sh:minCount](http://www.w3.org/ns/shacl#minCount) | if <1 otherwise not supported|
-| type = array | [sh:maxCount](http://www.w3.org/ns/shacl#maxCount) | if maxCount > 1 only supports cardinality of  *|
-| name of field| [sh:path](http://www.w3.org/ns/shacl#path) | |
-| enum | [sh:in](http://www.w3.org/ns/shacl#in) | |
-|add fields|[sh:and](http://www.w3.org/ns/shacl#and)|Apply all sh:properties <br> in the target (range) of the target shape|
-
 ### Cardinality
 <table>
 <tr>
-<td>SHACL</td>
-<td>Avro</td>
-<td>Example</td>
+<td><b>SHACL</b></td>
+<td><b>Avro</b></td>
+<td><b>Example</b></td>
 </tr>
 <tr>
 <td>1…1</td>
