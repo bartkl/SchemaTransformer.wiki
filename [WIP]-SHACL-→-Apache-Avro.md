@@ -8,27 +8,6 @@ In this document an informal description will be provided of how an Apache Avro 
 ## Transformation specification
 Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum schemas. There will need to be a designated root node shape to start the transformation on, which corresponds to the root of the Avro schema.
 
-### Graph to tree implications
-Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. This has several implications.
-
-#### Root node shape
-Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root.
-
-* There must be exactly one designated root node shape.
-* Any node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape, will be ignored.
-
-Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
-
-#### Structural loops and forward references
-If there is a structural loop between node shapes, when generating Avro records from them this causes the application to hang due to infinite recursion depth. [TODO: Beter uitleggen wanneer het gebeurt. Soms is er gewoon een name beschikbaar. Ik denk dat het alleen geldt als die name being defined is. Dus als je gedurende het definen van B een verwijzing naar B wil maken, gaat het mis. " Note that forward references to named types are not permitted"
-
-### Inheritance
-Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
-
-Furthermore:
-* At most one `sh:and` statement is expected.
-* `rdfs:subClassOf` is not supported.
-
 ### Type mappings
 
 #### Primitive types
@@ -43,7 +22,7 @@ Furthermore:
 | `xsd:decimal` | `bytes` | annotated with logical type `decimal` |
 | `xsd:string` | `string` | |
 | `xsd:duration` | `fixed` | annotated with logical type `duration` |
-| `xsd:dateTime`<br />`xsd:date`<br />`xsd:time`[^1] | `string` | conforming to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) |
+| `xsd:dateTime`<br />`xsd:date`<br />`xsd:time`<sup>[[1]](#fn1)</sup> | `string` | conforming to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) |
 
 #### Node shapes
 
@@ -197,5 +176,27 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 </table>
 
-[^1]: It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
+### Graph to tree implications
+Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. This has several implications.
+
+#### Root node shape
+Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root.
+
+* There must be exactly one designated root node shape.
+* Any node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape, will be ignored.
+
+Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
+
+#### Structural loops and forward references
+If there is a structural loop between node shapes, when generating Avro records from them this causes the application to hang due to infinite recursion depth. [TODO: Beter uitleggen wanneer het gebeurt. Soms is er gewoon een name beschikbaar. Ik denk dat het alleen geldt als die name being defined is. Dus als je gedurende het definen van B een verwijzing naar B wil maken, gaat het mis. " Note that forward references to named types are not permitted"
+
+### Inheritance
+Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
+
+Furthermore:
+* At most one `sh:and` statement is expected.
+* `rdfs:subClassOf` is not supported.
+
+
+<a name="fn1">1</a>: It is also possible to map the XSD datetime fields to Avro `int` or `long` types, annotated with logical type `timestamp-millis` or  `timestamp-micros`, but this has been found to be confusing to developers.
 
