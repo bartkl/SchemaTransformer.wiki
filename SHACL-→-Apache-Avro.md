@@ -73,8 +73,8 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 <tr>
 <td></td>
-<td><code>t</code></td>
-<td colspan=3><code>sh:minCount, sh:maxCount</code></td>
+<td colspan="4"><code>sh:minCount, sh:maxCount</code></td>
+</tr>
 <tr>
 <td></td>
 <td><code>1, 1</code></td>
@@ -85,9 +85,9 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:node</code></td>
 <td><a href="#node-shapes">node shape</a></td>
-<td rowspan="2"><code>union</code> of <code>null</code> and <code>t</code></td>
-<td rowspan="2"><code>array</code> of <code>t</code></td>
-<td rowspan="2"><code>union</code> of <code>array</code> of <code>t</code></td>
+<td rowspan="2"><code>union</code> of <code>null</code></td>
+<td rowspan="2"><code>array</code></td>
+<td rowspan="2"><code>union</code> of <code>array</code></td>
 </tr>
 <tr>
 <td>&ensp;&ensp;&ensp;&ensp;<code>sh:datatype</code></td>
