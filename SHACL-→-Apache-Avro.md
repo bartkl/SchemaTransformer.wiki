@@ -52,11 +52,12 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 | &ensp;&ensp;`sh:property`| &ensp;&ensp;`field` |
 | &ensp;&ensp;&ensp;&ensp;`sh:path`| &ensp;&ensp;&ensp;&ensp;`name` |
 | &ensp;&ensp;&ensp;&ensp;`sh:node` | &ensp;&ensp;&ensp;&ensp;`record` |
-| &ensp;&ensp;&ensp;&ensp;`sh:datatype` |&ensp;&ensp;&ensp;&ensp;primitive |
+| &ensp;&ensp;&ensp;&ensp;`sh:datatype` | &ensp;&ensp;&ensp;&ensp;primitive |
+
+##### Fields
 
 The actual Avro type depends on the `sh:minCount` and `sh:maxCount` cardinality bounds. For this, consult [Cardinality](#Cardinality).
 
-#### Cardinality
 Let `p` be a property shape with cardinality `#(p)`, which has either `sh:node` or `sh:datatype` equal to `t`.
 
 <table>
