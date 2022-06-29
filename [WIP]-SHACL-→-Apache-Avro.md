@@ -195,15 +195,5 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 
 </td>
 </tr>
-
-
-
-
-
 </table>
-
-
-## Logical Types
-
-
 
