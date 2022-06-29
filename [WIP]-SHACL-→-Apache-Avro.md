@@ -6,24 +6,20 @@ In this document an informal description will be provided of how an Apache Avro 
 - [SHACL](https://www.w3.org/TR/shacl/)
 
 ## Transformation specification
-0. Root Object
-1. Primitives
-2. Complex
-1. Node shape -> Record
-2. Cardinality
 
-
-
-### Root Object
+### Root node shape
 Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root. Currently, this is done by adding a `rdfs:comment` with value `"RootObject"`.
 
-## Assumptions and limitations
-- Statements that have nothing to do with the root node shape are ignored. [TODO: This can be stated more precisely.]
-- To eliminate unec
+##### Notes
+- There is exactly one node shape marked as root.
+- Node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape will be ignored.
+- Populating entities recursively in a tree where there's circular references between node shapes would result in an infinite recursion depth, causing the program to never complete. For this reason, any second or later time an entity is encountered, a reference to it is [TODO]
 
-Populating entities recursively in a tree where there's circular references between node shapes would result in an infinite recursion depth, causing the program to never complete. For this reason, any second or later time an entity is encountered, a reference to it is 
+[TODO] Refactor: not everything here relates to root.
 
-## Primitive types
+### Type mappings
+
+#### Primitive types
 
 | XSD | Avro | Notes |
 |:---|:---|:---|
@@ -35,31 +31,74 @@ Populating entities recursively in a tree where there's circular references betw
 | `xsd:decimal` | `bytes` | |
 | `xsd:string` | `string` | |
 
-*Assumptions*
+##### Notes
 - `xsd:int` is a 32 bit signed integer, which we assume to be enough and more desirable than `xsd:integer` which has a more mathematical definition.
 
-## Node shapes
-
+### Node shapes
 
 | SHACL | Avro | Notes |
 |:---|:---|:---|
 | `sh:NodeShape` <br/>&ensp;&ensp;`sh:in` | `enum` | |
 | &ensp;&ensp;`sh:property` | `record` | |
 
-*Assumptions*
+Further information on how to construct these types follows below.
+
+##### Notes
 * There's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
-### Inheritance
+#### Inheritance
+Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
+
+##### Notes
+* `rdfs:subClassOf` is not supported.
+* At most one `sh:and` statement is expected.
+
+#### Enumerations
+Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
+
+<table>
+<tr>
+<td>SHACL</td>
+<td>Avro</td>
+<td>Example</td>
+</tr>
+<tr>
+<td><code>sh:NodeShape</code></td>
+<td><code>enum</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:targetClass</code></td>
+<td>&ensp;&ensp;<code>name</code></td>
+</td><td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:in</code></td>
+<td>&ensp;&ensp;type</td>
+<td>
+
+```json
+{
+  "type": "enum",
+  "name": "Suit",
+  "symbols": ["SPADES", "DIAMONDS", "CLUBS", "HEARTS"]
+}
+```
+
+</td>
+</tr>
+</table>
 
 
 
+{
+  "type": "enum",
+  "name": "Suit",
+  "symbols" : ["SPADES", "HEARTS", "DIAMONDS", "CLUBS"]
+}
 
 
-
-### Enumerations
-If there is a statement about the node shape with predicate `sh:in`, we map the node shape onto Avro's enum type.
-
-### Records
+#### Records
 If a statement about the node shape has predicate `sh:in`, we map the node shape onto Avro' enum type.
 
 
