@@ -8,7 +8,7 @@ In this document an informal description will be provided of how an Apache Avro 
 ## Transformation specification
 Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum schemas. There will need to be a designated root node shape to start the transformation on, which corresponds to the root of the Avro schema.
 
-### Type mappings
+### Type mapping
 
 #### Primitive types
 
@@ -109,7 +109,7 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 </table>
 
-### Cardinality
+#### Cardinality
 <table>
 <tr>
 <td><b>SHACL</b></td>
