@@ -45,46 +45,20 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 ##### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
-<table>
-<tr>
-<td><b>SHACL</b></td>
-<td><b>Avro</b></td>
-<td><b>Notes</b></td>
-</tr>
-<tr>
-<td><code>sh:NodeShape</code></td>
-<td><code>record</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;<code>sh:targetClass</code></td>
-<td>&ensp;&ensp;<code>name</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;<code>sh:property</code></td>
-<td>&ensp;&ensp;<code>field</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;&ensp;&ensp;<code>sh:path</code></td>
-<td>&ensp;&ensp;&ensp;&ensp;<code>name</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;&ensp;&ensp;<code>sh:node</code></td>
-<td>&ensp;&ensp;&ensp;&ensp;<code>record</code></td>
-<td></td>
-</tr>
-<tr>
-<td>&ensp;&ensp;&ensp;&ensp;<code>sh:datatype</code></td>
-<td>&ensp;&ensp;&ensp;&ensp;primitive</td>
-<td></td>
-</tr>
-</table>
+| SHACL | Avro datatype |
+|:---|:---|
+| `sh:NodeShape` | `record` |
+| &ensp;&ensp;`sh:targetClass` | &ensp;&ensp;`name` |
+| &ensp;&ensp;`sh:property`| &ensp;&ensp;`field` |
+| &ensp;&ensp;&ensp;&ensp;`sh:path`| &ensp;&ensp;&ensp;&ensp;`name` |
+| &ensp;&ensp;&ensp;&ensp;`sh:node` | &ensp;&ensp;&ensp;&ensp;`record` |
+| &ensp;&ensp;&ensp;&ensp;`sh:datatype` |&ensp;&ensp;&ensp;&ensp;primitive |
+
+The actual Avro type depends on the `sh:minCount` and `sh:maxCount` cardinality bounds. For this, consult [Cardinality](#Cardinality).
 
 #### Cardinality
 Let `p` be a property shape with cardinality `#(p)`, which has either `sh:node` or `sh:datatype` equal to `t`.
+
 <table>
 <tr>
 <td><b>Range</b></td>
