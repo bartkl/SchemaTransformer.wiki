@@ -180,8 +180,10 @@ Mapping a SHACL shapes graph onto an Avro schema means transforming a graph stru
 #### Root node shape
 Since Avro schemas are trees, they have a root. It is therefore necessary to indicate what node shape represents this root.
 
-* There must be exactly one designated root node shape.
-* Any node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape, will be ignored.
+There must be exactly one designated root node shape.
+
+#### Ignored statements
+Any node shapes, property shapes and in fact all statements that do not belong to any subgraph of the root node shape, will be ignored.
 
 Designating a node shape to be the root node shape is currently done by stating a `rdfs:comment` with value `"RootObject"` for it.
 
