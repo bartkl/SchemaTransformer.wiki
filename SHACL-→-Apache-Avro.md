@@ -45,7 +45,47 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 ##### Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
-| SHACL | Avro datatype |
+<table>
+<tr>
+<td><b>SHACL</b></td>
+<td colspan="4"><b>Avro</b></td>
+</tr>
+<tr>
+<td><code>sh:NodeShape</code></td>
+<td colspan="4"><code>record</code></td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:targetClass</code></td>
+<td colspan="4">name</td>
+</tr>
+<tr>
+<td>&ensp;&ensp;<code>sh:property</code></td>
+<td colspan="4">field</td>
+<tr>
+<td>&ensp;&ensp;&ensp;&ensp;<code>sh:path</code></td>
+<td colspan="4"><code>name</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>1....1</code></td>
+<td><code>0...1</code></td>
+<td><code>1...*</code></td>
+<td><code>0...*</code></td>
+</tr>
+<tr>
+<td><code>sh:node</code></td>
+<td>[Node shape](#Node_shapes)</td>
+<td rowspan="2"><code>union</code> of <code>null</code> and <code>t</code></td>
+<td rowspan="2"><code>array</code> of <code>t</code></td>
+<td rowspan="2"><code>union</code> of <code>array</code> of <code>t</code></td>
+</tr>
+<tr>
+<td><code>sh:dataclass</code></td>
+<td>[Primitive](#Primitive_types)</td>
+</tr>
+</table>
+
+| SHACL | Avro schema | Avro type |
 |:---|:---|
 | `sh:NodeShape` | `record` |
 | &ensp;&ensp;`sh:targetClass` | &ensp;&ensp;`name` |
